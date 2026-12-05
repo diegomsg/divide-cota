@@ -40,7 +40,7 @@ jobs:
           touch _site/.nojekyll
 
       - name: Configurar Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Empacotar
         uses: actions/upload-pages-artifact@v3
