@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Testes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rodar a suíte de testes
+        run: node --test
+
+      - name: Conferir tamanho do pacote
+        run: |
+          echo "Tamanho do app (gzip, sem testes e docs):"
+          tar -czf /tmp/app.tgz index.html app.css sw.js manifest.webmanifest icons src
+          ls -lh /tmp/app.tgz

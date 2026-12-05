@@ -174,6 +174,7 @@ export function renderTransferGraph(analysis, width) {
     const group = svg(
       'g',
       null,
+      svg('title', null, `${person.name}: ${formatSignedCents(person.balanceCents)}`),
       svg('circle', {
         class: `node ${isCreditor ? 'node--credit' : 'node--debit'}`,
         cx: position.x.toFixed(1),
@@ -199,7 +200,6 @@ export function renderTransferGraph(analysis, width) {
         },
         truncate(person.name, 20),
       ),
-      svg('title', null, `${person.name}: ${formatSignedCents(person.balanceCents)}`),
     );
     graph.append(group);
   }

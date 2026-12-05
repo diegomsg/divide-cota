@@ -1,6 +1,6 @@
 {
   "name": "divide-cota",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Divisão de contas entre várias pessoas, com cotas por participante e acerto com o mínimo de transferências.",
   "type": "module",
@@ -10,13 +10,19 @@
     "type": "git",
     "url": "https://github.com/diegomsg/divide-cota.git"
   },
-  "keywords": ["divisão de contas", "rateio", "cotas", "vanilla-js", "github-pages"],
+  "keywords": [
+    "divisão de contas",
+    "rateio",
+    "cotas",
+    "vanilla-js",
+    "github-pages"
+  ],
   "scripts": {
     "start": "python3 -m http.server 8080",
     "test": "node --test",
     "test:watch": "node --test --watch"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }

@@ -1,0 +1,40 @@
+name: Sugerir uma melhoria
+description: Uma ideia para o Divide Cota
+title: '[ideia] '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Que problema isso resolve?
+      description: Conte a situação real em que o app deixou a desejar.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Como você imagina a solução
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Cálculo / acerto
+        - Tela de despesas
+        - Pessoas e cotas
+        - Compartilhamento / exportação
+        - Gráfico
+        - Acessibilidade
+        - Desempenho
+        - Outro
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Restrições do projeto
+      options:
+        - label: A ideia funciona sem servidor, sem login e sem banco de dados
+          required: true
+        - label: A ideia mantém o app leve (sem dependências grandes no navegador)
+          required: true

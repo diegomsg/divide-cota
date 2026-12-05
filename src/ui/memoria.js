@@ -202,7 +202,10 @@ function conferenceCard(ctx) {
     ['Total de cotas', formatCotas(analysis.totals.cotas)],
     ['Soma do consumo de todos', formatCents(analysis.totals.shareCents)],
     ['Soma do que todos pagaram', formatCents(analysis.totals.paidCents)],
-    ['Soma dos saldos', formatCents(0)],
+    [
+      'Soma dos saldos',
+      formatCents(analysis.participants.reduce((total, person) => total + person.balanceCents, 0)),
+    ],
     [
       'Acerto',
       `${analysis.transfers.length} ${plural(

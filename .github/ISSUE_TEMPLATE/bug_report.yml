@@ -1,0 +1,51 @@
+name: Reportar um problema
+description: Algo não funcionou como esperado?
+title: '[bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o Divide Cota. Não inclua nomes reais nem valores financeiros reais nos exemplos.
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu
+      description: Descreva o comportamento atual.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abrir o app
+        2. Adicionar as pessoas A, B e C
+        3. Lançar uma despesa de R$ 10,00
+        4. ...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador e aparelho
+      placeholder: Chrome 120 no Android 13 / Safari no iPhone 12
+  - type: dropdown
+    id: offline
+    attributes:
+      label: Acontece offline?
+      options:
+        - 'Não sei'
+        - 'Sim'
+        - 'Não'
+  - type: textarea
+    id: extra
+    attributes:
+      label: Capturas de tela ou detalhes
+      description: Arraste imagens aqui, se ajudar.

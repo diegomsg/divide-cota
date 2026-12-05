@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Como o cálculo funciona
+    url: https://github.com/diegomsg/divide-cota/blob/main/docs/como-funciona.md
+    about: Explicação da conta, das cotas e do acerto mínimo.
+  - name: Dúvidas de uso
+    url: https://diegomsg.github.io/divide-cota/#/ajuda
+    about: Tutorial e perguntas frequentes dentro do app.

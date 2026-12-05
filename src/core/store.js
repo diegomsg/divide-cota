@@ -38,17 +38,35 @@ export function createStore(options = {}) {
 
   let state = read();
 
+  function writeNow() {
+    if (!storage) return;
+    try {
+      storage.setItem(key, JSON.stringify(state));
+    } catch {
+      /* cota cheia ou modo privado: o app continua funcionando na memória */
+    }
+  }
+
   function persist() {
     if (!storage) return;
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       saveTimer = null;
-      try {
-        storage.setItem(key, JSON.stringify(state));
-      } catch {
-        /* cota cheia ou modo privado: o app continua funcionando na memória */
-      }
+      writeNow();
     }, 120);
+  }
+
+  /** Grava agora (usado ao sair da página, para não perder a última mudança). */
+  function flush() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
+    writeNow();
+  }
+
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('pagehide', flush);
   }
 
   function emit(meta) {
@@ -85,6 +103,7 @@ export function createStore(options = {}) {
       return state;
     },
     /** Limpa também o armazenamento, sem deixar rastro. */
+    flush,
     reset(meta) {
       try {
         storage?.removeItem(key);
