@@ -1,0 +1,15 @@
+# Dependências (o projeto não tem nenhuma em produção)
+node_modules/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Arquivos locais de referência (não versionar planilhas com nomes de pessoas)
+divisão_de_contas.xlsx
+*.local.json
+.env
+.env.*
