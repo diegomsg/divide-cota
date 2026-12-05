@@ -41,6 +41,7 @@ export function renderResumo(ctx) {
       h(
         'section',
         { class: 'card card--hero' },
+        state.title ? h('p', { class: 'hero__title' }, state.title) : null,
         h('p', { class: 'hero__label' }, 'Tudo pronto para começar'),
         h('p', { class: 'hero__amount' }, `${analysis.totals.participantCount}`),
         h(
@@ -77,6 +78,7 @@ export function renderResumo(ctx) {
     h(
       'section',
       { class: 'card card--hero', 'aria-labelledby': 'total-title' },
+      state.title ? h('p', { class: 'hero__title' }, state.title) : null,
       h('p', { class: 'hero__label', id: 'total-title' }, 'Total das despesas'),
       h('p', { class: 'hero__amount' }, formatCents(analysis.totals.totalCents)),
       h(

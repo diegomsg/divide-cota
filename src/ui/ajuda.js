@@ -242,6 +242,8 @@ function dadosCard(ctx) {
     id: 'restore-file',
     accept: 'application/json,.json',
     class: 'sr-only',
+    tabindex: '-1',
+    'aria-hidden': 'true',
     onchange: (event) => restore(ctx, event.target.files?.[0], event.target),
   });
 
