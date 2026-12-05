@@ -51,12 +51,6 @@ function append(parent, children) {
   }
 }
 
-export function frag(...children) {
-  const fragment = document.createDocumentFragment();
-  append(fragment, children);
-  return fragment;
-}
-
 export function clear(el) {
   while (el.firstChild) el.removeChild(el.firstChild);
 }
@@ -74,10 +68,4 @@ export function initials(name) {
 
 export function plural(count, singular, pluralForm) {
   return count === 1 ? singular : pluralForm;
-}
-
-/** Executa depois do próximo frame, útil para medir o layout. */
-export function afterFrame(fn) {
-  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => fn());
-  else setTimeout(fn, 16);
 }

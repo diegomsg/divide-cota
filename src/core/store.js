@@ -23,7 +23,6 @@ export function createStore(options = {}) {
   const key = options.key ?? STORAGE_KEY;
   const listeners = new Set();
   let saveTimer = null;
-  let revision = 0;
 
   function read() {
     if (options.state) return sanitizeState(options.state);
@@ -70,7 +69,6 @@ export function createStore(options = {}) {
   }
 
   function emit(meta) {
-    revision += 1;
     for (const listener of listeners) listener(state, meta);
   }
 
@@ -78,9 +76,6 @@ export function createStore(options = {}) {
     key,
     get() {
       return state;
-    },
-    get revision() {
-      return revision;
     },
     subscribe(listener) {
       listeners.add(listener);
@@ -111,7 +106,6 @@ export function createStore(options = {}) {
         /* ignora */
       }
       state = createEmptyState();
-      revision += 1;
       for (const listener of listeners) listener(state, meta);
       return state;
     },

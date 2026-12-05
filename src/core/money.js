@@ -104,19 +104,6 @@ export function formatSignedCents(cents) {
   return `${value > 0 ? '+' : '-'}${formatCents(Math.abs(value))}`;
 }
 
-/** Versão curta para gráficos: "1,2 mil" / "12,5 mil". */
-export function formatCentsShort(cents) {
-  const value = Math.round(Number(cents) || 0);
-  const abs = Math.abs(value);
-  if (abs >= 100000) {
-    const thousands = abs / 100000;
-    return `${value < 0 ? '-' : ''}${thousands.toLocaleString('pt-BR', {
-      maximumFractionDigits: 1,
-    })} mil`;
-  }
-  return formatCents(value);
-}
-
 /** Texto simples para campos de formulário: "1234,56". */
 export function centsToInput(cents) {
   const value = Math.round(Number(cents) || 0);
@@ -137,7 +124,6 @@ export function parseCotas(raw) {
   return clampCotas(value);
 }
 
-export const MIN_COTAS = 0.5;
 export const MAX_COTAS = 100;
 
 function clampCotas(value) {

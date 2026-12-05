@@ -37,6 +37,8 @@ test('texto puro traz resumo, acerto, saldos e memória de cálculo', () => {
   assert.match(text, /R\$ 820,00/);
   assert.match(text, /José \(família de 4\)/);
   assert.match(text, /4 cotas x R\$ 40,00 = R\$ 160,00/);
+  assert.match(text, /1 cota x R\$ 40,00 = R\$ 40,00/);
+  assert.ok(!/1 cotas/.test(text), 'não deve usar "1 cotas"');
   assert.match(text, /quitado|a pagar|a receber/);
   assert.ok(!text.includes('undefined'));
   assert.ok(!text.includes('NaN'));

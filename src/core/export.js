@@ -3,6 +3,10 @@ import { formatCents, formatCotas } from './money.js';
 const APP_NAME = 'Divide Cota';
 const REPO_URL = 'https://github.com/diegomsg/divide-cota';
 
+function cotasLabel(cotas) {
+  return `${formatCotas(cotas)} ${cotas === 1 ? 'cota' : 'cotas'}`;
+}
+
 function titleOf(state) {
   const title = (state?.title || '').trim();
   return title || 'Divisão de contas';
@@ -73,9 +77,7 @@ export function buildWhatsAppText(analysis, state, options = {}) {
         `• ${expense.description || 'Despesa'} — *${formatCents(expense.amountCents)}* (pagou ${expense.payerName})`,
       );
       lines.push(
-        `   ${formatCotas(expense.totalCotas)} cotas de ${formatCents(
-          Math.round(expense.unitCents),
-        )}`,
+        `   ${cotasLabel(expense.totalCotas)} de ${formatCents(Math.round(expense.unitCents))}`,
       );
     }
   }
@@ -167,14 +169,10 @@ export function buildPlainText(analysis, state) {
         })`,
       );
       lines.push(
-        `  ${formatCotas(expense.totalCotas)} cotas de ${formatCents(
-          Math.round(expense.unitCents),
-        )}`,
+        `  ${cotasLabel(expense.totalCotas)} de ${formatCents(Math.round(expense.unitCents))}`,
       );
       for (const row of expense.rows) {
-        lines.push(
-          `  - ${row.name}: ${formatCotas(row.cotas)} cotas = ${formatCents(row.cents)}`,
-        );
+        lines.push(`  - ${row.name}: ${cotasLabel(row.cotas)} = ${formatCents(row.cents)}`);
       }
     }
     lines.push('');
@@ -191,14 +189,14 @@ export function buildPlainText(analysis, state) {
       } else {
         for (const share of person.shares) {
           lines.push(
-            `  ${share.description || 'Despesa'}: ${formatCents(share.amountCents)} / ${formatCotas(
+            `  ${share.description || 'Despesa'}: ${formatCents(share.amountCents)} / ${cotasLabel(
               share.totalCotas,
-            )} cotas = ${formatCents(Math.round(share.unitCents))} por cota`,
+            )} = ${formatCents(Math.round(share.unitCents))} por cota`,
           );
           lines.push(
-            `    ${formatCotas(share.cotas)} cotas x ${formatCents(
-              Math.round(share.unitCents),
-            )} = ${formatCents(share.cents)}${share.adjusted ? ' (centavos ajustados)' : ''}`,
+            `    ${cotasLabel(share.cotas)} x ${formatCents(Math.round(share.unitCents))} = ${formatCents(
+              share.cents,
+            )}${share.adjusted ? ' (centavos ajustados)' : ''}`,
           );
         }
       }
