@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Divide Cota">
+  <rect width="512" height="512" rx="112" fill="#0d7a6f"/>
+  <g fill="#ffffff">
+    <rect x="184" y="240" width="144" height="32" rx="16"/>
+    <circle cx="256" cy="180" r="24"/>
+    <circle cx="256" cy="332" r="24"/>
+  </g>
+</svg>

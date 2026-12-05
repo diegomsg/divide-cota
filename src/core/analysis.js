@@ -142,7 +142,7 @@ export function analyze(state) {
       .reduce((sum, person) => sum + person.balanceCents, 0),
     paysCents: participants
       .filter((person) => person.balanceCents < 0)
-      .reduce((sum, person) => sum + person.balanceCents, 0),
+      .reduce((sum, person) => sum + Math.abs(person.balanceCents), 0),
     unassignedCents,
     adjustedCount: expenses.filter((expense) => expense.adjusted).length,
   };
